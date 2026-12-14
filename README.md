@@ -7,6 +7,10 @@ metadata for **r1xo** — the community launcher, custom client, and dedicated s
 This repository contains the public site source, Cloudflare Pages endpoints, and install/hosting documentation. It
 contains no game files, keys, zones, or extracted assets.
 
+> [!IMPORTANT]
+> `r1xo` is unfinished pre-release software under active development, provided "as is" without warranty, and is not
+> affiliated with, authorized, or endorsed by Activision or Tencent. See [NOTICE.md](NOTICE.md) and [LICENSE](LICENSE).
+
 ## Repositories
 
 | Project | Source | Role | License |

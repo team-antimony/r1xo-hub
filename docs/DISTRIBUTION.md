@@ -8,14 +8,13 @@ endpoints. Source code lives in `team-antimony/r1xo-launcher`, `team-antimony/r1
 
 | Artifact | Where | Contains |
 |---|---|---|
-| `r1xo-launcher-<version>-<target>.zip` | `team-antimony/r1xo-launcher` GitHub Releases, [r1xo.imaginary.network/download](https://r1xo.imaginary.network/download) & R2 `launcher/<version>/` | standalone native `r1xo` launcher (`windows-x86_64`, `windows-x86`, `linux-x86_64`, `linux-aarch64`, `macos-aarch64`) |
-| `r1xo-client-<version>.zip` | `team-antimony/r1xo-client` GitHub Releases & R2 `client/<version>/` | client mod DLLs (`r1xo.dll`, `r1-iips.dll`, `r1-version.dll`), `backend/`, embedded `python/`, `mods/`, branding, docs (**no `r1xo.exe` launcher binary**) |
-| `r1xo-server-<version>.zip` | `team-antimony/r1xo-server` GitHub Releases & R2 `server/<version>/` | `bin/codoMP_319.exe`, configs, scripts, clean `data/` |
-| `r1xo_c1_compat.zip` | private host link | 1.1.1.13-derived compatibility data, game-derived |
-| server data drop | [r1xo.imaginary.network/download](https://r1xo.imaginary.network/download) | zones, IWDs and tables for a ready-to-run server, game-derived |
+| `r1xo-launcher-<version>-<target>.zip` | `team-antimony/r1xo-launcher` GitHub Releases, [r1xo.imaginary.network/download](https://r1xo.imaginary.network/download) & R2 `launcher/<version>/` | standalone native `r1xo` launcher (`windows-x86_64`, `windows-x86`, `linux-x86_64`, `linux-aarch64`), `README.md`, `LICENSE`, `NOTICE.md`, `CHANGELOG.md` |
+| `r1xo-client-<version>.zip` | `team-antimony/r1xo-client` GitHub Releases & R2 `client/<version>/` | client mod DLLs (`client/r1xo.dll`, `client/r1-iips.dll`, `client/r1-version.dll`), `client/ui_319/*.gfx.bps`, `client/r1xo-english.txt`, `backend/local_auth/`, embedded `python/`, `mods/r1dbg/`, `README.md`, `LICENSE`, `NOTICE.md`, `CHANGELOG.md` (**no `r1xo.exe` launcher binary**) |
+| `r1xo-server-<version>.zip` | `team-antimony/r1xo-server` GitHub Releases & R2 `server/<version>/` | `server/bin/codoMP_319.exe`, launch scripts (`host.cmd`, `host.sh`, `server/start-server.ps1`, `server/start-server.sh`), configs, `server/scripts/`, `server/data/base/main/r1xo_svr_scripts.iwd`, `README.md`, `LICENSE`, `NOTICE.md`, `CHANGELOG.md` |
 
-Every release directory carries `SHA256SUMS.txt`. Source availability: `r1xo-launcher` and `r1xo-client` are GPL-3.0, and
-`r1xo-server` is AGPL-3.0-or-later.
+Every release carries `SHA256SUMS.txt` and an explicit pre-release software disclaimer in `README.md` and `NOTICE.md`.
+Source availability: `r1xo-launcher` is `GPL-3.0-only`, `r1xo-client` is `GPL-3.0`, and `r1xo-server` is
+`AGPL-3.0-or-later`.
 
 ## Cloudflare R2 Manifest (`channels/{release,beta}.json`, `schema: 2`)
 
@@ -49,7 +48,8 @@ The launcher checks `https://releases.imaginary.network/channels/{release,beta}.
 
 ## Server files
 
-`r1xo-server-<version>.zip` is staged from R2 by the launcher and is not published on GitHub. It excludes game
-executables, zones, keys, caches, profiles and logs. A host points `start-server.ps1 -GameDir` at a retail
-`3.19.26.22` installation. Game-data links are never published in R2 manifests; every R2 artifact is verified by
-SHA-256 before staging.
+`r1xo-server-<version>.zip` is built and published on `team-antimony/r1xo-server` GitHub Releases (with optional R2
+mirroring) and staged automatically by the launcher. It excludes retail game executables, `.ff` fastfiles, `.ifs`
+archives, keys, caches, profiles, and logs. At runtime, a host points `host.cmd -GameDir` / `start-server.ps1 -GameDir`
+at their own local `3.19.26.22` installation, from which zones and streamed models are mounted in memory. Every release
+artifact is verified by SHA-256 before staging.

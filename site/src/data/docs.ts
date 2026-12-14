@@ -192,7 +192,7 @@ export const DOC_MODULES: DocModule[] = [
             ],
             [
               "<code>text_english</code> / <code>text_files</code>",
-              "<code>text_english=1</code> loads <code>r1_english_319.txt</code> / <code>custom_localization.txt</code>; <code>text_files=</code> overrides with custom semicolon-separated files or folders.",
+              "<code>text_english=1</code> loads the shipped <code>r1xo-english.txt</code> and layers optional user <code>custom_localization.txt</code> on top; <code>text_files=</code> overrides with custom semicolon-separated files or folders.",
             ],
             [
               "<code>ui_theme</code> / <code>ui_hide_unsupported</code>",
@@ -322,7 +322,7 @@ export const DOC_MODULES: DocModule[] = [
     context: {
       title: "Under the hood: command pipe, offline progression, and localization precedence",
       bodyHtml: `<p><strong>External Console Pipe:</strong> Any complete line appended to <code>r1-mod_in.txt</code> while the game runs executes on the game thread (one line per frame). Console history persists across restarts in <code>r1-mod_history.txt</code>.</p>
-      <p><strong>Localization Order:</strong> With <code>text_english=1</code>, r1xo loads <code>r1_english_319.txt</code> (falling back to <code>r1_english.txt</code>) at startup, then layers <code>custom_localization.txt</code> (or <code>text_files</code>) on top so fixes or alternate languages override cleanly. Lines whose <code>&amp;&amp;1..&amp;&amp;9</code> format placeholders do not match the game's string are skipped automatically.</p>
+      <p><strong>Localization Order:</strong> With <code>text_english=1</code>, r1xo loads the bundled official English localization <code>r1xo-english.txt</code> (with legacy fallback to <code>r1_english_319.txt</code> / <code>r1_english.txt</code>) at startup, then layers optional user-supplied <code>custom_localization.txt</code> (or <code>text_files</code>) on top so community language packs or personal string overrides apply cleanly across updates. Lines whose <code>&amp;&amp;1..&amp;&amp;9</code> format placeholders do not match the game's string are skipped automatically.</p>
       <p><strong>Offline Stats &amp; Store:</strong> The local backend starts with catalogue items unlocked plus 500,000 COD points and coins, skipping first-run onboarding automatically.</p>`,
     },
   },

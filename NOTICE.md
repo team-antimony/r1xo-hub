@@ -1,38 +1,42 @@
-# Notice
+# Notice — r1xo Hub & Website
 
-## Project scope
+## Pre-release software disclaimer
 
-r1xo is a client modification and launcher. It is not affiliated with, authorized, or endorsed by Activision or
-Tencent; Call of Duty Online and its assets are their property. This repository ships no game executables, zones,
-fastfiles, Scaleform movies or extracted assets; the small name/value tables under `tools/data` and `tools/net`
-are derived data (dvar names, field layouts), not game code.
+`r1xo` (`r1xo-launcher`, `r1xo-client`, and `r1xo-server`) is unfinished pre-release software under active development.
+All software linked or indexed by this site is provided "as is", without warranty of any kind. Gameplay parity, network
+protocol compatibility (`r1_compat`), and configuration formats may be incomplete, unstable, or change without notice
+between releases.
 
-This repository does **not** include tools to decrypt, unpack, or otherwise circumvent the protection of any game,
-and it does not distribute game content. Running r1xo requires a clean retail copy of the Call of Duty: Online 3.19.26.22 client
-that you supply yourself; preparing that copy is outside the scope of this project.
+## Non-affiliation and scope
 
-What the tools here do:
+`r1xo` is an independent community preservation and interoperability project for *Call of Duty: Online* (`3.19.26.22`,
+build `1649370`). It is not affiliated with, authorized, sponsored, or endorsed by Activision Publishing, Inc., Tencent
+Holdings Ltd., Raven Software, or any of their affiliates. All *Call of Duty* trademarks and game copyrights belong to
+their respective owners.
 
-- `tools/data` reads tables and settings from the memory of your own running client (with frida) and writes them to
-  `data\`, which is not in git.
-- `tools/net` decodes the client-server network protocol (packets, snapshots, rcon) for debugging.
-- `backend/` is a local stand-in for the online services the client talks to; its certificates and keys are
-  generated on your PC.
+This repository (`r1xo-hub`) contains only the source code for the public `r1xo.imaginary.network` website, user and
+server-host documentation, and Cloudflare Workers/Pages distribution endpoints. Neither this repository nor any official
+`r1xo` release archive distributes retail game executables, fastfiles (`.ff`), IIPS archives (`.ifs`), cryptographic
+keys, or extracted retail game assets. Running `r1xo` requires your own local installation of *Call of Duty: Online*
+`3.19.26.22`.
 
-Files you may add yourself, and which r1xo never ships: a translation of the game's text (`r1_english.txt` and `custom_localization.txt`, read by
-`cx_loc`), inspect animations from your own 3.19.26.22 install (`r1_xanims_319.bin`), and the tables in `data\`.
+## License and related repositories
 
-## Third-party code
+This repository (`team-antimony/r1xo-hub`) is licensed under the GNU General Public License v3.0 (`GPL-3.0`; see
+[LICENSE](LICENSE)). Each distributed `r1xo` software package carries its own `LICENSE` and `NOTICE.md`:
 
-| Component | Where | License |
+| Project | Repository | License |
 |---|---|---|
-| [Dear ImGui](https://github.com/ocornut/imgui) 1.92.7, with its DX9 and Win32 backends | `deps/imgui` | MIT ([deps/imgui/LICENSE.txt](deps/imgui/LICENSE.txt)) |
-| [premake](https://premake.github.io/) 5, which includes Lua 5.3 | `tools/premake5.exe` | BSD-3-Clause ([tools/premake-license.txt](tools/premake-license.txt)); Lua: MIT |
-| The movement dvars, a port of [iw4x](https://github.com/iw4x/iw4x-client)'s `PlayerMovement` | `src/client/component/movement.c` | GPL-3.0 |
-| The CoDJumper game-play port (v3.12b, CoDJumper team / Drofder@CoDJumper.com), rewritten for this game's scripts | `mods/codjumper` | borrowed with permission, credited in `mods/codjumper/README.md` |
-| The controller support, a C reimplementation of [iw4x](https://github.com/iw4x/iw4x-client)'s `Gamepad` design (deadzones, turn rates, button and menu handling) | `src/client/component/gamepad.c` | GPL-3.0 |
+| **r1xo Launcher** | https://github.com/team-antimony/r1xo-launcher | `GPL-3.0-only` |
+| **r1xo Client** | https://github.com/team-antimony/r1xo-client | `GPL-3.0` |
+| **r1xo Server** | https://github.com/team-antimony/r1xo-server | `AGPL-3.0-or-later` |
 
-The 3.19 platform services in `backend/local_auth` are a clean-room stand-in reconstructed from observed
-protocol traffic and the client's own readers.
+## Third-party components
 
-Everything else is r1xo's own and licensed under GPL-3.0 ([LICENSE](LICENSE)).
+The `site/` web application is built with the following open-source packages (installed via `npm` and not vendored in git):
+
+| Package | Upstream | License |
+|---|---|---|
+| `astro` & `@astrojs/cloudflare` | https://github.com/withastro/astro | MIT |
+| `wrangler` (dev/deploy CLI) | https://github.com/cloudflare/workers-sdk | Apache-2.0 / MIT |
+| `typescript` (dev toolchain) | https://github.com/microsoft/TypeScript | Apache-2.0 |
