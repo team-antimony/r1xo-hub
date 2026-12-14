@@ -259,13 +259,26 @@ export async function getLiveReleases(
     };
   }
 
+  const isAuxiliaryZip = (name: string) => {
+    const low = name.toLowerCase();
+    return (
+      low.endsWith("-symbols.zip") ||
+      low.endsWith("-debug.zip") ||
+      low.endsWith("-pdb.zip") ||
+      low.includes("-symbols-")
+    );
+  };
+
   if (clientRes.status === "fulfilled" && clientRes.value) {
     const rel = clientRes.value;
-    const asset = (rel.assets ?? []).find(
-      (a) =>
-        a.name.toLowerCase().startsWith("r1xo-client-") &&
-        a.name.toLowerCase().endsWith(".zip"),
-    );
+    const asset = (rel.assets ?? []).find((a) => {
+      const low = a.name.toLowerCase();
+      return (
+        low.startsWith("r1xo-client-") &&
+        low.endsWith(".zip") &&
+        !isAuxiliaryZip(low)
+      );
+    });
     const updated = applyAsset(bundle.client, rel, asset);
     bundle = {
       ...bundle,
@@ -278,11 +291,14 @@ export async function getLiveReleases(
 
   if (serverRes.status === "fulfilled" && serverRes.value) {
     const rel = serverRes.value;
-    const asset = (rel.assets ?? []).find(
-      (a) =>
-        a.name.toLowerCase().startsWith("r1xo-server-") &&
-        a.name.toLowerCase().endsWith(".zip"),
-    );
+    const asset = (rel.assets ?? []).find((a) => {
+      const low = a.name.toLowerCase();
+      return (
+        low.startsWith("r1xo-server-") &&
+        low.endsWith(".zip") &&
+        !isAuxiliaryZip(low)
+      );
+    });
     bundle = {
       ...bundle,
       server: applyAsset(bundle.server, rel, asset),
