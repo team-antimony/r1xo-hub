@@ -186,6 +186,107 @@ function applyAsset(
   };
 }
 
+const GITHUB_WEB_URL = "https://github.com";
+
+function parseHumanSizeBytes(raw: string): number {
+  const match = raw.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*(Bytes|KB|MB|GB)$/i);
+  if (!match) return 0;
+  const value = Number.parseFloat(match[1]);
+  const unit = match[2].toLowerCase();
+  const multiplier =
+    unit === "bytes"
+      ? 1
+      : unit === "kb"
+        ? 1024
+        : unit === "mb"
+          ? 1024 * 1024
+          : 1024 * 1024 * 1024;
+  return Math.round(value * multiplier);
+}
+
+function parseExpandedAssets(html: string): {
+  assets: GitHubAsset[];
+  publishedAt?: string;
+} {
+  const assets: GitHubAsset[] = [];
+  let publishedAt: string | undefined;
+  const rowPattern =
+    /<li\b[^>]*class="[^"]*Box-row[^"]*"[^>]*>([\s\S]*?)<\/li>/g;
+  let match: RegExpExecArray | null;
+  while ((match = rowPattern.exec(html))) {
+    const row = match[1];
+    const linkMatch = row.match(
+      /<a\b[^>]*href="([^"]*\/releases\/download\/[^"]+)"[^>]*>\s*<span class="text-bold">([^<]+)<\/span>/,
+    );
+    if (!linkMatch) continue;
+    const href = linkMatch[1].replace(/&amp;/g, "&");
+    const name = linkMatch[2].trim();
+    const digestMatch = row.match(/sha256:([0-9a-f]{64})/i);
+    const sizeMatch = row.match(
+      />([0-9][0-9.,]*\s*(?:Bytes|KB|MB|GB))<\/span>/i,
+    );
+    const timeMatch = row.match(
+      /<relative-time\b[^>]*datetime="([^"]+)"/,
+    );
+    if (!publishedAt && timeMatch) publishedAt = timeMatch[1];
+    assets.push({
+      name,
+      size: parseHumanSizeBytes(sizeMatch?.[1] ?? ""),
+      browser_download_url: href.startsWith("http")
+        ? href
+        : `${GITHUB_WEB_URL}${href.startsWith("/") ? "" : "/"}${href}`,
+      digest: digestMatch
+        ? `sha256:${digestMatch[1].toLowerCase()}`
+        : undefined,
+    });
+  }
+  return { assets, publishedAt };
+}
+
+async function fetchLatestReleaseTag(repo: string): Promise<string | null> {
+  try {
+    const resp = await fetch(`${GITHUB_WEB_URL}/${repo}/releases/latest`, {
+      redirect: "manual",
+      headers: { "User-Agent": "r1xo-site" },
+    });
+    const location = resp.headers.get("location") ?? "";
+    const tag = location.match(/\/releases\/tag\/([^/?#]+)/)?.[1];
+    if (tag) return decodeURIComponent(tag);
+  } catch {
+    // Fall through to the Atom feed.
+  }
+  try {
+    const resp = await fetch(`${GITHUB_WEB_URL}/${repo}/releases.atom`, {
+      headers: { "User-Agent": "r1xo-site" },
+    });
+    if (!resp.ok) return null;
+    const xml = await resp.text();
+    const entry = xml.match(/<entry>([\s\S]*?)<\/entry>/)?.[1] ?? "";
+    const tag = entry.match(
+      /<link\b[^>]*href="https:\/\/github\.com\/[^"]*\/releases\/tag\/([^"]+)"/,
+    )?.[1];
+    if (tag) return decodeURIComponent(tag);
+  } catch {
+    // Fall through to null.
+  }
+  return null;
+}
+
+async function fetchLatestReleaseFromReleasePage(
+  repo: string,
+): Promise<GitHubRelease | null> {
+  const tag = await fetchLatestReleaseTag(repo);
+  if (!tag) return null;
+  const resp = await fetch(
+    `${GITHUB_WEB_URL}/${repo}/releases/expanded_assets/${encodeURIComponent(tag)}`,
+    { headers: { "User-Agent": "r1xo-site" } },
+  );
+  if (!resp.ok) return null;
+  const { assets, publishedAt } = parseExpandedAssets(await resp.text());
+  if (assets.length === 0) return null;
+  return { tag_name: tag, published_at: publishedAt, assets };
+}
+
 async function fetchLatestGitHubRelease(
   repo: string,
   githubToken?: string,
@@ -197,12 +298,20 @@ async function fetchLatestGitHubRelease(
   if (githubToken?.trim()) {
     headers.Authorization = `Bearer ${githubToken.trim()}`;
   }
-  const resp = await fetch(
-    `https://api.github.com/repos/${repo}/releases/latest`,
-    { headers },
-  );
-  if (!resp.ok) return null;
-  return (await resp.json()) as GitHubRelease;
+  try {
+    const resp = await fetch(
+      `https://api.github.com/repos/${repo}/releases/latest`,
+      { headers },
+    );
+    if (resp.ok) return (await resp.json()) as GitHubRelease;
+  } catch {
+    // Fall through to the public release page endpoints.
+  }
+  // The unauthenticated REST API is limited to 60 requests/hour per IP, which
+  // Cloudflare Workers share across projects. The release page redirect and
+  // expanded_assets HTML expose the same tag, asset names, sizes and SHA-256
+  // digests without that rate limit.
+  return fetchLatestReleaseFromReleasePage(repo);
 }
 
 /**
@@ -225,6 +334,7 @@ export async function getLiveReleases(
   ]);
 
   let bundle: ReleaseBundle = { ...RELEASES };
+  let allLive = true;
 
   if (launcherRes.status === "fulfilled" && launcherRes.value) {
     const rel = launcherRes.value;
@@ -257,6 +367,8 @@ export async function getLiveReleases(
         find("-linux-aarch64.zip"),
       ),
     };
+  } else {
+    allLive = false;
   }
 
   const isAuxiliaryZip = (name: string) => {
@@ -287,6 +399,8 @@ export async function getLiveReleases(
       date: updated.date,
       client: updated,
     };
+  } else {
+    allLive = false;
   }
 
   if (serverRes.status === "fulfilled" && serverRes.value) {
@@ -303,8 +417,12 @@ export async function getLiveReleases(
       ...bundle,
       server: applyAsset(bundle.server, rel, asset),
     };
+  } else {
+    allLive = false;
   }
 
-  cachedReleases = { bundle, fetchedAt: now };
+  if (allLive) {
+    cachedReleases = { bundle, fetchedAt: now };
+  }
   return bundle;
 }
