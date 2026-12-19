@@ -1,8 +1,16 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { FEATURE_PILLARS, SITE_CONFIG } from "../data/site";
-import { RELEASES } from "../data/releases";
+import { getLiveReleases } from "../data/releases";
 import { FAQ_ITEMS, HOME_FAQ_IDS } from "../data/faq";
+
+export const prerender = false;
+
+const releases = await getLiveReleases(Astro.locals.runtime?.env?.GITHUB_TOKEN);
+Astro.response.headers.set(
+  "Cache-Control",
+  "public, s-maxage=300, stale-while-revalidate=600",
+);
 
 const homeFaqs = HOME_FAQ_IDS.map((id) => FAQ_ITEMS.find((item) => item.id === id)).filter(
   (item): item is NonNullable<typeof item> => Boolean(item)
@@ -57,8 +65,16 @@ const homeFaqs = HOME_FAQ_IDS.map((id) => FAQ_ITEMS.find((item) => item.id === i
         <a href="/docs">Documentation</a>
         <a href="/install/server">Host a Server</a>
         <span class="hero-release">
-          <span class="badge badge-blue">{RELEASES.channel}</span>
-          <span class="hero-release-version">v{RELEASES.client.version}</span>
+          <span class="badge badge-blue">{SITE_CONFIG.channel}</span>
+          <a
+            class="hero-release-version"
+            href={`https://github.com/team-antimony/r1xo-launcher/releases/tag/${releases.launcherTag}`}
+            target="_blank"
+            rel="noopener"
+            title={`r1xo Launcher ${releases.launcherTag} release`}
+          >
+            {releases.launcherTag}
+          </a>
         </span>
         <span class="hero-platforms" aria-label="Supported platforms">
           <span class="platform">Windows</span>

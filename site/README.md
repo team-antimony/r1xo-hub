@@ -4,8 +4,10 @@ Astro-based hub for **r1xo** (`r1xo.imaginary.network`) deployed on **Cloudflare
 
 ## Architecture
 
-- **Static prerendering (`output: "static"`)**: All content pages (`/`, `/download`, `/install`, `/docs`, `/docs/[id]`, `/faq`, `/servers`, `/404`) are prerendered at build time into `dist/` and served directly from Workers Static Assets with zero Worker CPU usage.
-- **On-demand Worker API routes (`export const prerender = false`)**:
+- **Static prerendering (`output: "static"`)**: Content pages (`/install`, `/docs`, `/docs/[id]`, `/faq`, `/servers`, `/404`) are prerendered at build time into `dist/` and served directly from Workers Static Assets with zero Worker CPU usage.
+- **On-demand Worker routes (`export const prerender = false`)**:
+  - `GET /` — Renders the homepage with the latest launcher release tag from `getLiveReleases()` (5-minute cache, static snapshot fallback).
+  - `GET /download` — Renders the download page from live launcher, client, and server release metadata.
   - `POST /api/download` — Verifies a single-use Cloudflare Turnstile token (`action: "download"`, strict hostname allowlist) and mints a short-lived HMAC-SHA256 download ticket.
   - `GET /api/download` — Verifies the HMAC-SHA256 ticket (constant-time digest comparison) and streams the requested archive directly from the private `RELEASES_BUCKET` R2 binding (with `Range` support and zero memory buffering), or falls back to a secret-backed `DOWNLOAD_TARGETS_JSON` map.
   - `GET /api/servers` — Same-origin read-only proxy to `https://master.imaginary.network/health` and `/api/v1/servers` (short edge cache, eliminates browser CORS failures).
