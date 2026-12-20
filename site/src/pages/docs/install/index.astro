@@ -1,18 +1,18 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
-import DocView from "../../components/DocView.astro";
-import InstallView from "../../components/InstallView.astro";
-import { INSTALL_GUIDES } from "../../data/install";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHero from "../../../components/PageHero.astro";
+import DocView from "../../../components/DocView.astro";
+import InstallView from "../../../components/InstallView.astro";
+import { INSTALL_GUIDE_BY_ID } from "../../../data/install";
 
-const guide = INSTALL_GUIDES[0];
+const guide = INSTALL_GUIDE_BY_ID.client;
 ---
 
 <BaseLayout
   title={guide.pageTitle}
   description={guide.pageDescription}
   activePage="docs"
-  canonicalPath="/install"
+  canonicalPath="/docs/install"
 >
   <PageHero
     title="Documentation"

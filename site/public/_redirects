@@ -1,0 +1,11 @@
+/install            /docs/install/           301
+/install/           /docs/install/           301
+/install/client     /docs/install/           301
+/install/client/    /docs/install/           301
+/install/server     /docs/install/server/    301
+/install/server/    /docs/install/server/    301
+/install/linux      /docs/install/linux/     301
+/install/linux/     /docs/install/linux/     301
+/install/source     /docs/install/source/    301
+/install/source/    /docs/install/source/    301
+/install/*          /docs/install/:splat     301

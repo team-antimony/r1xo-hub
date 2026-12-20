@@ -21,31 +21,31 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "quick-start",
     q: "How do I install and join a match?",
     aHtml:
-      'Download the <code>r1xo</code> launcher from the <a href="/download">Download page</a>, extract <code>r1xo.exe</code> into its own folder, install <strong>r1xo Client</strong> in the <strong>Releases</strong> tab, point <strong>Game Directory</strong> at your game folder, and press <strong>PLAY CLIENT</strong>. See the <a href="/install">Client Quick-Start Guide</a>.',
+      'Download the <code>r1xo</code> launcher from the <a href="/download">Download page</a>, extract <code>r1xo.exe</code> into its own folder, install <strong>r1xo Client</strong> in the <strong>Releases</strong> tab, point <strong>Game Directory</strong> at your game folder, and press <strong>PLAY CLIENT</strong>. See the <a href="/docs/install">Client Quick-Start Guide</a>.',
   },
   {
     id: "hosting",
     q: "Can I host my own matches or a dedicated server?",
     aHtml:
-      'Yes. Installing <strong>r1xo Dedicated Server</strong> alongside the client lets in-game Custom Games and <code>devmap</code> spin up a local match server automatically (<code>game_server=auto</code>), or you can host a public dedicated server on Windows or Linux (Wine). Follow the <a href="/install/server">Server Host Quick-Start Guide</a> and <a href="/docs/servers">Dedicated Servers &amp; Admin</a>.',
+      'Yes. Installing <strong>r1xo Dedicated Server</strong> alongside the client lets in-game Custom Games and <code>devmap</code> spin up a local match server automatically (<code>game_server=auto</code>), or you can host a public dedicated server on Windows or Linux (Wine). Follow the <a href="/docs/install/server">Server Host Quick-Start Guide</a> and <a href="/docs/servers">Dedicated Servers &amp; Admin</a>.',
   },
   {
     id: "ports",
     q: "Which ports do I need to forward to host publicly?",
     aHtml:
-      'Forward <strong>UDP 28962</strong> (or your custom <code>net_port</code>) inbound and outbound and bind <code>0.0.0.0</code> (<code>-BindIp 0.0.0.0</code> or <code>net_ip "0.0.0.0"</code>). Allow outbound <strong>UDP 20810</strong> to <code>master.imaginary.network</code> and let its reachability probe reach your game port. Never forward the client\'s local loopback ports (<code>8443</code>, <code>3074</code>, <code>3075</code>, <code>8000</code>, <code>20812</code>). See <a href="/install/server">Server Host Quick-Start</a>.',
+      'Forward <strong>UDP 28962</strong> (or your custom <code>net_port</code>) inbound and outbound and bind <code>0.0.0.0</code> (<code>-BindIp 0.0.0.0</code> or <code>net_ip "0.0.0.0"</code>). Allow outbound <strong>UDP 20810</strong> to <code>master.imaginary.network</code> and let its reachability probe reach your game port. Never forward the client\'s local loopback ports (<code>8443</code>, <code>3074</code>, <code>3075</code>, <code>8000</code>, <code>20812</code>). See <a href="/docs/install/server">Server Host Quick-Start</a>.',
   },
   {
     id: "linux",
     q: "Does r1xo work on Linux or Steam Deck?",
     aHtml:
-      'Yes. Native Linux launcher builds run the client through Proton, Lutris, or Wine, and the dedicated server runs headless under Wine (WoW64) via <code>./host.sh</code>. See <a href="/install/linux">Linux / Proton Setup</a> and the <a href="/install/server">Server Host Quick-Start</a>.',
+      'Yes. Native Linux launcher builds run the client through Proton, Lutris, or Wine, and the dedicated server runs headless under Wine (WoW64) via <code>./host.sh</code>. See <a href="/docs/install/linux">Linux / Proton Setup</a> and the <a href="/docs/install/server">Server Host Quick-Start</a>.',
   },
   {
     id: "antivirus",
     q: "Why does my antivirus flag the client files?",
     aHtml:
-      'Security software sometimes flags unsigned mod DLLs (<code>r1xo.dll</code>, <code>r1-iips.dll</code>, <code>r1-version.dll</code>) as false positives. Verify the SHA-256 checksum on the <a href="/download">Download page</a>, add your r1xo staging folder to exclusions, or <a href="/install/source">build from source</a>.',
+      'Security software sometimes flags unsigned mod DLLs (<code>r1xo.dll</code>, <code>r1-iips.dll</code>, <code>r1-version.dll</code>) as false positives. Verify the SHA-256 checksum on the <a href="/download">Download page</a>, add your r1xo staging folder to exclusions, or <a href="/docs/install/source">build from source</a>.',
   },
   {
     id: "social",

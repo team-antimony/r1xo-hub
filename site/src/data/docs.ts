@@ -84,7 +84,7 @@ export const DOC_MODULES: DocModule[] = [
       "Cross-platform native launcher managing OS staging, release updates, retail build verification, local backend startup, and schema-1 r1xo.ini profiles.",
     guideLink: {
       label: "Read the Client Quick-Start Guide",
-      href: "/install",
+      href: "/docs/install",
     },
     quick: [
       { key: "r1xo.ini", label: "Active profile config ([r1xo])" },
@@ -335,7 +335,7 @@ export const DOC_MODULES: DocModule[] = [
       "Launch, configure, port-forward, monitor, and administer dedicated servers on Windows or Linux (headless under Wine), including RCON and IW4M-Admin.",
     guideLink: {
       label: "Read the Server Host Quick-Start Guide",
-      href: "/install/server",
+      href: "/docs/install/server",
     },
     quick: [
       { key: "UDP 28962", label: "Public MP default port" },

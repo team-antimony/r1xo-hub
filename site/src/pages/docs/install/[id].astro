@@ -1,12 +1,12 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import PageHero from "../../components/PageHero.astro";
-import DocView from "../../components/DocView.astro";
-import InstallView from "../../components/InstallView.astro";
-import { INSTALL_GUIDES, type InstallGuide } from "../../data/install";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHero from "../../../components/PageHero.astro";
+import DocView from "../../../components/DocView.astro";
+import InstallView from "../../../components/InstallView.astro";
+import { INSTALL_GUIDES, type InstallGuide } from "../../../data/install";
 
 export function getStaticPaths() {
-  return INSTALL_GUIDES.map((guide) => ({
+  return INSTALL_GUIDES.filter((guide) => guide.id !== "client").map((guide) => ({
     params: { id: guide.id },
     props: { guide },
   }));
@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { guide } = Astro.props;
-const canonical = guide.id === "client" ? "/install" : `/install/${guide.id}`;
+const canonical = `/docs/install/${guide.id}`;
 ---
 
 <BaseLayout

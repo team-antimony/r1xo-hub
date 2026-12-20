@@ -65,7 +65,7 @@ export interface InstallGuide {
 export const INSTALL_GUIDES: InstallGuide[] = [
   {
     id: "client",
-    href: "/install",
+    href: "/docs/install",
     tabLabel: "Client Quick-Start",
     title: "Client Quick-Start (Windows)",
     pageTitle: "Client Quick-Start — Documentation — r1xo",
@@ -132,7 +132,7 @@ export const INSTALL_GUIDES: InstallGuide[] = [
   },
   {
     id: "server",
-    href: "/install/server",
+    href: "/docs/install/server",
     tabLabel: "Server Host Quick-Start",
     title: "Server Host Quick-Start",
     pageTitle: "Server Host Quick-Start — Documentation — r1xo",
@@ -273,7 +273,7 @@ map_rotate`,
   },
   {
     id: "linux",
-    href: "/install/linux",
+    href: "/docs/install/linux",
     tabLabel: "Linux / Proton",
     title: "Linux / Proton Setup",
     pageTitle: "Linux & Proton Setup — Documentation — r1xo",
@@ -330,7 +330,7 @@ map_rotate`,
     links: [
       {
         title: "Server Host Quick-Start",
-        href: "/install/server",
+        href: "/docs/install/server",
         description: "Run the dedicated server headless on Linux under Wine WoW64 via ./host.sh.",
       },
       {
@@ -342,7 +342,7 @@ map_rotate`,
   },
   {
     id: "source",
-    href: "/install/source",
+    href: "/docs/install/source",
     tabLabel: "Build from Source",
     title: "Build from Source",
     pageTitle: "Build from Source — Documentation — r1xo",

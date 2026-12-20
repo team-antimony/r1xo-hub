@@ -30,7 +30,7 @@ const tocOrder: TocEntry[] = [
 const activeHref = activeModule
   ? `/docs/${activeModule.id}`
   : activeGuideId
-    ? (INSTALL_GUIDES.find((g) => g.id === activeGuideId)?.href ?? "/install")
+    ? (INSTALL_GUIDES.find((g) => g.id === activeGuideId)?.href ?? "/docs/install")
     : "/docs";
 
 const currentIdx = tocOrder.findIndex((entry) => entry.href === activeHref);

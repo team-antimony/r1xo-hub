@@ -8,7 +8,7 @@ const BASE = "https://r1xo.imaginary.network";
 
 export const GET: APIRoute = () => {
   const staticPaths = ["/", "/download/", "/docs/", "/servers/", "/faq/"];
-  const installPaths = INSTALL_GUIDES.map((g) => (g.href === "/install" ? "/install/" : `${g.href}/`));
+  const installPaths = INSTALL_GUIDES.map((g) => `${g.href}/`);
   const docPaths = DOC_MODULES.map((mod) => `/docs/${mod.id}/`);
   const urls = [...staticPaths, ...installPaths, ...docPaths];
 

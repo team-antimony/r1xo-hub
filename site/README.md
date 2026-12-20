@@ -4,7 +4,7 @@ Astro-based hub for **r1xo** (`r1xo.imaginary.network`) deployed on **Cloudflare
 
 ## Architecture
 
-- **Static prerendering (`output: "static"`)**: Content pages (`/install`, `/docs`, `/docs/[id]`, `/faq`, `/servers`, `/404`) are prerendered at build time into `dist/` and served directly from Workers Static Assets with zero Worker CPU usage.
+- **Static prerendering (`output: "static"`)**: Content pages (`/docs`, `/docs/[id]`, `/docs/install`, `/docs/install/[id]`, `/faq`, `/servers`, `/404`) are prerendered at build time into `dist/` and served directly from Workers Static Assets with zero Worker CPU usage. Legacy `/install` and `/install/*` URLs 301-redirect to `/docs/install/*` via `public/_redirects`.
 - **On-demand Worker routes (`export const prerender = false`)**:
   - `GET /` — Renders the homepage with the latest launcher release tag from `getLiveReleases()` (5-minute cache, static snapshot fallback).
   - `GET /download` — Renders the download page from live launcher, client, and server release metadata.
