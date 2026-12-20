@@ -42,9 +42,7 @@ export const SITE_CONFIG = {
   discord: {
     name: "Foundry",
     inviteCode: "WZBc688dZr",
-    serverId: "1577370590493413487",
     inviteUrl: "https://discord.gg/WZBc688dZr",
-    widgetUrl: "https://discord.com/widget?id=1577370590493413487&theme=dark",
   },
   urls: {
     clientRepo: "https://github.com/team-antimony/r1xo",
