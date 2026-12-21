@@ -10,6 +10,8 @@
       "pattern": "r1xo.imaginary.network",
       "custom_domain": true
     }
+    // Uncomment after DNS/SSL approval to alias motd.imaginary.network directly to this Worker:
+    // , { "pattern": "motd.imaginary.network", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",
