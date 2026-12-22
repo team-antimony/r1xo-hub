@@ -71,42 +71,43 @@ export const MOTD_CONFIG: MotdConfig = {
     },
   ],
   release: {
-    version: "0.8.0",
-    title: "Weapons, Killstreaks & Private Matches",
-    date: "2026-12-17",
-    lead: "Major stability and gameplay pass across weapons, movement, killstreaks, networking, and private-match hosting.",
+    version: "0.9.0",
+    title: "Zombies, Weapons & Steam Friends",
+    date: "2026-12-21",
+    lead: "Major gameplay, co-op, and social update across multiplayer, Zombies, Zombie Arena, and Steam integration.",
     bullets: [
       {
-        head: "Weapons & stability",
-        text: "Fixed alt-fire and underbarrel weapon swaps (such as Freedom, Destroyer, and attached grenade launchers or shotguns) so reloads and attachments stay intact, and fixed crashes on maps without breakable glass.",
+        head: "Weapons & animations",
+        text: "Restored classic hip quick-swap animations, instant double-tap weapon cancels, smooth idle blends, and room weapon toggle sync.",
       },
       {
-        head: "Dive-to-Prone & hitboxes",
-        text: "Added third-person Dive-to-Prone animations and aligned hitboxes across standing, crouching, aiming, jumping, mantling, and diving.",
+        head: "Zombies & Zombie Arena",
+        text: "Completed a full gameplay pass covering Pack-a-Punch, revive health regen, Coliseum spawns and 3D scoreboards, Island random weather/hazard events, launch-tube intro, and glowing pickups.",
       },
       {
-        head: "Killstreaks & AI",
-        text: "Reworked multiplayer killstreaks including EMP, UAV, Nuke, Predator, Sentry Gun, RC-XD, Care Package, AC-130, Harrier, Mortar, SR-71, and Attack Dogs for more reliable targeting and fewer edge-case glitches.",
+        head: "All playlists & custom modes",
+        text: "Unlocked all playlists, maps, and modes at menu startup and added Survival, Zombie Siege, and Zombie Arena directly to Create Room.",
       },
       {
-        head: "Private matches & bots",
-        text: "Added faster map switching inside private matches, expanded bot lobbies up to 18 players, and improved spawn handling in full rooms.",
+        head: "Destructibles & killcams",
+        text: "Matched classic multiplayer vehicle and prop destruction behavior and restored the native killcam header, footer, and player card.",
       },
       {
-        head: "Networking & pickups",
-        text: "Enabled delta snapshots for smoother 18-player matches with lower bandwidth usage, fixed stuck Semtex and throwing or ballistic knife pickups, and restored proper equipment pickup icons.",
+        head: "Steam Friends & P2P rooms",
+        text: "Replaced the second Friends tab with Steam Friends, added Steam P2P custom-room relaying with zero port forwarding, and improved Discord Rich Presence with localized map and mode names.",
       },
       {
-        head: "Welcome panel & notices",
-        text: "Redesigned this in-game welcome panel with live release notes, cleaner wrapping, and support for remote notices and maintenance alerts.",
-      },
-      {
-        head: "Profiles, localization & launcher",
-        text: "Carried over older saved profiles automatically, updated shipped English text while keeping custom overrides, added native Linux/macOS launcher backend support, and added Desktop and Start Menu shortcuts.",
+        head: "DMZ & notifications",
+        text: "Added Battle City DMZ room support with shrinking safe-zone compass markers, and updated this in-game Notifications panel with live Master Server and status feeds.",
       },
     ],
   },
   previous: [
+    {
+      ver: "r1xo 0.8.0",
+      date: "2026-12-17",
+      note: "Fixed alt-fire and underbarrel weapon swaps, added Dive-to-Prone animations and aligned hitboxes, reworked killstreaks and bots, enabled delta snapshots, and expanded private-match hosting up to 18 players.",
+    },
     {
       ver: "r1xo 0.7.4",
       date: "2026-12-13",
