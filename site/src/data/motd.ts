@@ -71,38 +71,39 @@ export const MOTD_CONFIG: MotdConfig = {
     },
   ],
   release: {
-    version: "0.9.0",
-    title: "Zombies, Weapons & Steam Friends",
-    date: "2026-12-21",
-    lead: "Major gameplay, co-op, and social update across multiplayer, Zombies, Zombie Arena, and Steam integration.",
+    version: "0.9.1",
+    title: "Zombies AI Overhaul, Battle City DMZ & MOTD Fixes",
+    date: "2026-12-22",
+    lead: "Major Cyborg Rising AI and effects overhaul, full Battle City DMZ gameplay update, and in-game Notifications fixes.",
     bullets: [
       {
-        head: "Weapons & animations",
-        text: "Restored classic hip quick-swap animations, instant double-tap weapon cancels, smooth idle blends, and room weapon toggle sync.",
+        head: "Cyborg Rising AI & barricades",
+        text: "Rebuilt window board tearing and vaulting so zombies, hounds, and roarers reach barricades cleanly, climb through without stalling, and spawn safely inside active zones.",
       },
       {
-        head: "Zombies & Zombie Arena",
-        text: "Completed a full gameplay pass covering Pack-a-Punch, revive health regen, Coliseum spawns and 3D scoreboards, Island random weather/hazard events, launch-tube intro, and glowing pickups.",
+        head: "Glowing cyborg eyes & dismemberment",
+        text: "Restored bolted actor effects for glowing cyborg eyes, mouths, hounds, and bosses alongside limb severing, crawlers, color variants, power-on lighting swaps, and black-hole extraction portal visuals.",
       },
       {
-        head: "All playlists & custom modes",
-        text: "Unlocked all playlists, maps, and modes at menu startup and added Survival, Zombie Siege, and Zombie Arena directly to Create Room.",
+        head: "Zombies pacing, boxes & bleedout",
+        text: "Fixed random mystery box locations, intel counts on the scoreboard, Round 1 and between-round breathing room, melee hit pacing, and monochrome blurred bleedout countdowns in Zombies and Zombie Arena.",
       },
       {
-        head: "Destructibles & killcams",
-        text: "Matched classic multiplayer vehicle and prop destruction behavior and restored the native killcam header, footer, and player card.",
+        head: "Battle City DMZ gameplay",
+        text: "Added prematch drop-zone selection, map-wide ground loot and airdrops, 2-slot weapon swapping with real attachments, inventory drops, medkit hotkeys, rainstorm events, and live in-play counters.",
       },
       {
-        head: "Steam Friends & P2P rooms",
-        text: "Replaced the second Friends tab with Steam Friends, added Steam P2P custom-room relaying with zero port forwarding, and improved Discord Rich Presence with localized map and mode names.",
-      },
-      {
-        head: "DMZ & notifications",
-        text: "Added Battle City DMZ room support with shrinking safe-zone compass markers, and updated this in-game Notifications panel with live Master Server and status feeds.",
+        head: "Notifications & MOTD polish",
+        text: "Fixed release version detection in the in-game Notifications panel, improved Chromium rendering compatibility, and updated live changelog and server status feeds.",
       },
     ],
   },
   previous: [
+    {
+      ver: "r1xo 0.9.0",
+      date: "2026-12-21",
+      note: "Restored classic hip quick-swap animations and instant YY cancels, unlocked all playlists and custom co-op modes, added Steam Friends and P2P custom rooms, and completed Zombie Arena Island and Coliseum parity.",
+    },
     {
       ver: "r1xo 0.8.0",
       date: "2026-12-17",
